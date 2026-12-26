@@ -186,6 +186,12 @@ def main():
     elif args.mode == "export":
         for role in ROLES:
             export_web(role, prepare("web", role))
+        single = OUT / "wokwi" / "Gantry"
+        single.mkdir(exist_ok=True)
+        for name in ("diagram.json", "sketch.ino"):
+            shutil.copyfile(ROOT / "wokwi-web" / name, single / name)
+        shutil.copyfile(SRC / "Control.h", single / "Control.h")
+        print(f"Wokwi / {single}")
     else:
         compile_firmware(args.mode)
 

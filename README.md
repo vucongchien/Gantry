@@ -1,6 +1,19 @@
 # Gantry
 
-Gantry mô phỏng một thanh ngang chạy trên hai ray. Tay điều khiển **TX** có 6 nút. Bộ nhận **RX** điều khiển từng đầu thanh hoặc cả hai đầu cùng lúc. Bạn có thể thử trên Windows 10/11 mà chưa cần mua linh kiện.
+Gantry dùng **hai ESP32-S3 riêng**. Tay điều khiển **TX** có 6 nút. Bộ nhận **RX** nhận lệnh qua ESP-NOW và bật 4 LED để báo hướng của hai đầu ray.
+
+## Chạy ngay trên web
+
+Mở một trong hai link dưới đây, không cần cài phần mềm hay đăng nhập.
+
+| Bản chạy thử | Cách thử |
+|---|---|
+| **[CargoDemo · 2 ESP32-S3 ảo](https://vucongchien.github.io/Gantry/)** | Chờ **Sẵn sàng**, giữ **Z** để kiện hàng đi trái hoặc **X** để đi phải. Hai firmware truyền gói qua UART ảo. |
+| **[Wokwi Web · 1 ESP32-S3](https://wokwi.com/projects/484460747477354497)** | Bấm **▶**, chờ bo khởi động rồi giữ **Z** để sáng hai LED xanh lá, **X** để sáng hai LED xanh dương. Nhả nút để tắt. |
+
+**Khi lắp thật, dùng [sơ đồ hai bo](docs/hardware.md#sơ-đồ-đấu-thử).** Wokwi Web gộp TX và RX nên LED dùng GPIO 42, 41, 40, 39. Trên bộ nhận riêng, LED dùng GPIO 4, 5, 6, 7. Để thử [ESP-NOW giữa hai bo](https://docs.wokwi.com/guides/esp32-wifi#esp-now), dùng [Wokwi trong VS Code](#wokwi).
+
+## Chạy trên máy Windows
 
 | Bạn muốn làm gì? | Bắt đầu ở đâu? |
 |---|---|
@@ -12,7 +25,7 @@ Gantry mô phỏng một thanh ngang chạy trên hai ray. Tay điều khiển *
 
 ## Tải dự án về máy
 
-1. Đăng nhập GitHub bằng tài khoản có quyền xem [Gantry](https://github.com/vucongchien/Gantry).
+1. Mở [Gantry trên GitHub](https://github.com/vucongchien/Gantry).
 2. Chọn nút **Code** màu xanh → **Download ZIP**. Bấm chuột phải vào tệp ZIP → **Extract All…** để giải nén.
 3. Mở thư mục vừa giải nén. Đi vào trong đến khi thấy `README.md`, `build.py`, `diagram.json` và thư mục `CargoDemo` nằm cạnh nhau. Đây là **thư mục gốc**.
 

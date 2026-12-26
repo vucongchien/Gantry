@@ -42,9 +42,14 @@ Vị trí tính theo phần trăm hành trình, bắt đầu ở 50%. Thanh nố
 
 Trên Windows có thể cài Zig cục bộ bằng `python -m pip install --target .build/tools ziglang==0.13.0`.
 
+## Xuất CargoDemo cho GitHub Pages
+
+Chạy `python run_emu.py --export` để tạo trang tĩnh trong `.build/pages/`. Lệnh này dùng cùng danh sách tệp với máy chủ hai bo, gồm hai bản firmware `emu`, ESP-EMU và giấy phép của nó. GitHub Pages phục vụ thư mục gốc của nhánh `gh-pages`. Khi cập nhật trang, chỉ đưa nội dung bản xuất này lên nhánh đó. Không đưa toàn bộ `.build/` lên GitHub.
+
 ## Wokwi
 
 - **VS Code** — Chạy `python build.py sim`, mở thư mục gốc trong VS Code có Wokwi rồi chọn **Wokwi: Start Simulator**. Cấu hình hai bo nằm trong [wokwi.toml](../wokwi.toml).
-- **Trình duyệt** — Chạy `python build.py export` để tạo hai dự án trong `.build/wokwi/`. Chép các tệp của mỗi thư mục vào một dự án ESP32-S3 riêng. Dùng `python build.py web` để biên dịch thử. Hai tab độc lập, nhập `0` vào Serial của Receiver để mở khóa, sau đó nhập số `mask` từ Remote. Gửi `x` để ngắt tín hiệu và `0` để nhả hết nút.
+- **[Bản web một bo](https://wokwi.com/projects/484460747477354497)** — Chạy `python build.py export` rồi chép ba tệp trong `.build/wokwi/Gantry/` vào dự án ESP32-S3 trên Wokwi. [Sketch và sơ đồ](../wokwi-web/) dùng chung [Control.h](../firmware/Control.h) với firmware. Hai vai trò trao đổi gói ngay trong bộ nhớ. Bản này chỉ minh họa nút và LED.
+- **Thử từng vai trò qua Serial** — Lệnh export cũng tạo hai thư mục `Remote/` và `Receiver/` trong `.build/wokwi/`. Chép mỗi thư mục vào một dự án ESP32-S3 riêng. Dùng `python build.py web` để biên dịch thử hai bản này. Hai tab độc lập, nhập `0` vào Serial của Receiver để mở khóa, sau đó nhập số `mask` từ Remote. Gửi `x` để ngắt tín hiệu và `0` để nhả hết nút.
 
 Sửa sơ đồ chung tại [diagram.json](../diagram.json). Khi thử bo thật, xem [hướng dẫn đấu LED và ghép cặp](hardware.md).

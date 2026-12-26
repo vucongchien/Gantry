@@ -64,6 +64,17 @@ BOARDS = {
 }
 
 
+def export_site():
+    """Mirror the public HTTP routes for a static host such as GitHub Pages."""
+    site = OUT / "pages"
+    site.mkdir(exist_ok=True)
+    for route, (source, _) in BOARDS.items():
+        filename = route.removeprefix("/") or "index.html"
+        (site / filename).write_bytes(source.read_bytes())
+    (site / ".nojekyll").touch()
+    print(f"CargoDemo / static site / {site}")
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
@@ -90,12 +101,15 @@ if __name__ == "__main__":
     parser.add_argument("--rebuild", action="store_true")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--test", action="store_true")
+    selection.add_argument("--export", action="store_true", help="Export the two-board site to .build/pages/")
     selection.add_argument("--offline", action="store_true", help="Serve the standalone logic demo")
     args = parser.parse_args()
     if not args.offline:
         prepare_package()
         prepare_firmware(args.rebuild)
-    if args.test:
+    if args.export:
+        export_site()
+    elif args.test:
         subprocess.run(["node", "tests/boards.mjs", str(PKG)], cwd=ROOT, check=True)
     else:
         port = args.port if args.port is not None else (8786 if args.offline else 8787)

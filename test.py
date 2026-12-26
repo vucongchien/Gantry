@@ -50,7 +50,7 @@ def run_native():
         raise SystemExit("Install g++, clang++ or Zig")
     tests = ROOT / "tests"
     subprocess.run(cmd + ["-std=c++11", "-Wall", "-Wextra", "-Werror", "-I", str(tests),
-                          str(tests / "control.cpp"), "-o", str(exe)], check=True)
+                          "-I", str(ROOT / "firmware"), str(tests / "control.cpp"), "-o", str(exe)], check=True)
     subprocess.run([str(exe)], check=True)
 
 
