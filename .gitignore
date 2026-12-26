@@ -1,0 +1,18 @@
+# Local tools, builds and backups
+.build/
+.local-backup/
+__pycache__/
+*.py[cod]
+node_modules/
+*.zip
+/WeatherLab/
+
+# Private device configuration and binaries
+Pairing.h
+*.key
+*.pem
+.env
+.env.*
+*.bin
+*.elf
+*.map
