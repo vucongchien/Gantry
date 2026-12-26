@@ -5,6 +5,15 @@
   "parts": [
     {
       "type": "board-esp32-s3-devkitc-1",
+      "id": "rx",
+      "top": 0,
+      "left": 600,
+      "attrs": {
+        "macAddress": "24:0a:c4:00:01:11"
+      }
+    },
+    {
+      "type": "board-esp32-s3-devkitc-1",
       "id": "tx",
       "top": 0,
       "left": 0,
@@ -15,8 +24,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "fl",
-      "top": -90,
-      "left": -264,
+      "top": -112,
+      "left": -308,
       "attrs": {
         "color": "green",
         "key": "Q",
@@ -26,8 +35,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "fr",
-      "top": -10,
-      "left": -264,
+      "top": -38,
+      "left": -308,
       "attrs": {
         "color": "blue",
         "key": "W",
@@ -37,8 +46,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "rl",
-      "top": 70,
-      "left": -264,
+      "top": 36,
+      "left": -308,
       "attrs": {
         "color": "green",
         "key": "A",
@@ -48,8 +57,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "rr",
-      "top": 150,
-      "left": -264,
+      "top": 110,
+      "left": -308,
       "attrs": {
         "color": "blue",
         "key": "S",
@@ -59,8 +68,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "bl",
-      "top": 230,
-      "left": -264,
+      "top": 184,
+      "left": -308,
       "attrs": {
         "color": "green",
         "key": "Z",
@@ -70,8 +79,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "br",
-      "top": 310,
-      "left": -264,
+      "top": 258,
+      "left": -308,
       "attrs": {
         "color": "blue",
         "key": "X",
@@ -79,28 +88,18 @@
       }
     },
     {
-      "type": "board-esp32-s3-devkitc-1",
-      "id": "rx",
-      "top": 0,
-      "left": 600,
-      "attrs": {
-        "macAddress": "24:0a:c4:00:01:11"
-      }
-    },
-    {
       "type": "wokwi-led",
       "id": "ledFL",
-      "top": -40,
+      "top": -96,
       "left": 304,
       "attrs": {
-        "color": "green",
-        "label": "FL"
+        "color": "green"
       }
     },
     {
       "type": "wokwi-resistor",
       "id": "r0",
-      "top": -11,
+      "top": -67,
       "left": 395,
       "attrs": {
         "value": "330"
@@ -109,17 +108,16 @@
     {
       "type": "wokwi-led",
       "id": "ledFR",
-      "top": 49,
+      "top": 0,
       "left": 304,
       "attrs": {
-        "color": "blue",
-        "label": "FR"
+        "color": "blue"
       }
     },
     {
       "type": "wokwi-resistor",
       "id": "r1",
-      "top": 78,
+      "top": 29,
       "left": 395,
       "attrs": {
         "value": "330"
@@ -128,17 +126,16 @@
     {
       "type": "wokwi-led",
       "id": "ledRL",
-      "top": 138,
+      "top": 96,
       "left": 304,
       "attrs": {
-        "color": "green",
-        "label": "RL"
+        "color": "green"
       }
     },
     {
       "type": "wokwi-resistor",
       "id": "r2",
-      "top": 167,
+      "top": 125,
       "left": 395,
       "attrs": {
         "value": "330"
@@ -147,47 +144,192 @@
     {
       "type": "wokwi-led",
       "id": "ledRR",
-      "top": 227,
+      "top": 192,
       "left": 304,
       "attrs": {
-        "color": "blue",
-        "label": "RR"
+        "color": "blue"
       }
     },
     {
       "type": "wokwi-resistor",
       "id": "r3",
-      "top": 256,
+      "top": 221,
       "left": 395,
       "attrs": {
         "value": "330"
       }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_title",
+      "top": -186,
+      "left": -220,
+      "attrs": {
+        "text": "TX   /   TAY ĐIỀU KHIỂN"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_note",
+      "top": -160,
+      "left": -220,
+      "attrs": {
+        "text": "Mỗi nút nối một GPIO với GND của TX"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_title",
+      "top": -186,
+      "left": 254,
+      "attrs": {
+        "text": "RX   /   BỘ NHẬN"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_note",
+      "top": -160,
+      "left": 254,
+      "attrs": {
+        "text": "GPIO → 330 Ω → chân dài LED   ·   Chân ngắn → GND"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_gnd",
+      "top": 347,
+      "left": -278,
+      "attrs": {
+        "text": "GND  ·  TX"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_gnd",
+      "top": 347,
+      "left": 304,
+      "attrs": {
+        "text": "GND  ·  RX"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_fl",
+      "top": -125,
+      "left": -231,
+      "attrs": {
+        "text": "Trước trái  ·  GPIO 4"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_fl",
+      "top": -42,
+      "left": 304,
+      "attrs": {
+        "text": "Trước trái  ·  GPIO 4"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_fr",
+      "top": -51,
+      "left": -231,
+      "attrs": {
+        "text": "Trước phải  ·  GPIO 5"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_fr",
+      "top": 54,
+      "left": 304,
+      "attrs": {
+        "text": "Trước phải  ·  GPIO 5"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_rl",
+      "top": 23,
+      "left": -231,
+      "attrs": {
+        "text": "Sau trái  ·  GPIO 6"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_rl",
+      "top": 150,
+      "left": 304,
+      "attrs": {
+        "text": "Sau trái  ·  GPIO 6"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_rr",
+      "top": 97,
+      "left": -231,
+      "attrs": {
+        "text": "Sau phải  ·  GPIO 7"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "rx_rr",
+      "top": 246,
+      "left": 304,
+      "attrs": {
+        "text": "Sau phải  ·  GPIO 7"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_bl",
+      "top": 171,
+      "left": -231,
+      "attrs": {
+        "text": "Cả hai trái  ·  GPIO 15"
+      }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "tx_br",
+      "top": 245,
+      "left": -231,
+      "attrs": {
+        "text": "Cả hai phải  ·  GPIO 16"
+      }
     }
   ],
   "connections": [
-    ["tx:4", "fl:1.r", "green", ["h-144","*","h19.2"]],
-    ["fl:2.l", "fr:2.l", "black", ["h-28.8","*","h-28.8"]],
-    ["tx:5", "fr:1.r", "blue", ["h-115.2","*","h19.2"]],
-    ["fr:2.l", "rl:2.l", "black", ["h-28.8","*","h-28.8"]],
-    ["tx:6", "rl:1.r", "green", ["h-86.4","*","h19.2"]],
-    ["rl:2.l", "rr:2.l", "black", ["h-28.8","*","h-28.8"]],
-    ["tx:7", "rr:1.r", "blue", ["h-57.6","*","h19.2"]],
-    ["rr:2.l", "bl:2.l", "black", ["h-28.8","*","h-28.8"]],
-    ["tx:15", "bl:1.r", "green", ["h-38.4","*","h19.2"]],
-    ["bl:2.l", "br:2.l", "black", ["h-28.8","*","h-28.8"]],
-    ["tx:16", "br:1.r", "blue", ["h-19.2","*","h19.2"]],
-    ["br:2.l", "tx:GND.1", "black", ["h-28.8","v48","*","h-9.6"]],
-    ["rx:4", "r0:2", "green", ["h-96","*","h9.6"]],
-    ["r0:1", "ledFL:A", "green", ["h-19.2","*","v9.6"]],
-    ["ledFL:C", "ledFR:C", "black", ["v9.6","h-38.4","*","v9.6","h-38.4"]],
-    ["rx:5", "r1:2", "blue", ["h-76.8","*","h9.6"]],
-    ["r1:1", "ledFR:A", "green", ["h-19.2","*","v9.6"]],
-    ["ledFR:C", "ledRL:C", "black", ["v9.6","h-38.4","*","v9.6","h-38.4"]],
-    ["rx:6", "r2:2", "green", ["h-48","*","h9.6"]],
-    ["r2:1", "ledRL:A", "green", ["h-19.2","*","v9.6"]],
-    ["ledRL:C", "ledRR:C", "black", ["v9.6","h-38.4","*","v9.6","h-38.4"]],
-    ["rx:7", "r3:2", "blue", ["h-19.2","*","h9.6"]],
-    ["r3:1", "ledRR:A", "green", ["h-19.2","*","v9.6"]],
-    ["ledRR:C", "rx:GND.1", "black", ["v9.6","h-38.4","v67.2","*","h-9.6"]]
+    ["rx:TX", "$serialMonitor:RX", "", []],
+    ["rx:RX", "$serialMonitor:TX", "", []],
+    ["tx:4", "fl:1.r", "green", ["*", "h219"]],
+    ["fl:2.l", "fr:2.l", "black", ["h-28.8", "*", "h-28.8"]],
+    ["tx:5", "fr:1.r", "blue", ["*", "h187"]],
+    ["fr:2.l", "rl:2.l", "black", ["h-28.8", "*", "h-28.8"]],
+    ["tx:6", "rl:1.r", "green", ["*", "h155"]],
+    ["rl:2.l", "rr:2.l", "black", ["h-28.8", "*", "h-28.8"]],
+    ["tx:7", "rr:1.r", "blue", ["*", "h155"]],
+    ["rr:2.l", "bl:2.l", "black", ["h-28.8", "*", "h-28.8"]],
+    ["tx:15", "bl:1.r", "green", ["*", "h187"]],
+    ["bl:2.l", "br:2.l", "black", ["h-28.8", "*", "h-28.8"]],
+    ["tx:16", "br:1.r", "blue", ["*", "h219"]],
+    ["br:2.l", "tx:GND.1", "black", ["h-28.8", "v48", "*", "h-9.6"]],
+    ["rx:4", "r0:2", "green", ["*", "h86"]],
+    ["r0:1", "ledFL:A", "green", ["h-19.2", "*", "v9.6"]],
+    ["ledFL:C", "ledFR:C", "black", ["v9.6", "h-38.4", "*", "v9.6", "h-38.4"]],
+    ["rx:5", "r1:2", "blue", ["*", "h36"]],
+    ["r1:1", "ledFR:A", "blue", ["h-19.2", "*", "v9.6"]],
+    ["ledFR:C", "ledRL:C", "black", ["v9.6", "h-38.4", "*", "v9.6", "h-38.4"]],
+    ["rx:6", "r2:2", "green", ["*", "h36"]],
+    ["r2:1", "ledRL:A", "green", ["h-19.2", "*", "v9.6"]],
+    ["ledRL:C", "ledRR:C", "black", ["v9.6", "h-38.4", "*", "v9.6", "h-38.4"]],
+    ["rx:7", "r3:2", "blue", ["*", "h86"]],
+    ["r3:1", "ledRR:A", "blue", ["h-19.2", "*", "v9.6"]],
+    ["ledRR:C", "rx:GND.1", "black", ["v9.6", "h-38.4", "v82", "*", "h-9.6"]]
   ]
 }

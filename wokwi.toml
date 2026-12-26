@@ -1,12 +1,13 @@
 [wokwi]
 version = 1
 
-[[mcu]]
-part = "tx"
-firmware = ".build/sim/Remote-out/Remote.ino.merged.bin"
-elf = ".build/sim/Remote-out/Remote.ino.elf"
-
+# The first MCU owns the Serial Monitor. Show received commands by default.
 [[mcu]]
 part = "rx"
 firmware = ".build/sim/Receiver-out/Receiver.ino.merged.bin"
 elf = ".build/sim/Receiver-out/Receiver.ino.elf"
+
+[[mcu]]
+part = "tx"
+firmware = ".build/sim/Remote-out/Remote.ino.merged.bin"
+elf = ".build/sim/Remote-out/Remote.ino.elf"
