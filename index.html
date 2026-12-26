@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8ee">
+<link rel="icon" href="data:,">
+<title>Gantry · Mô phỏng hai ray</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+</defs></svg>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 52" aria-hidden="true" stroke="#1a313d" stroke-width="3" stroke-linejoin="round">
+        <path d="M5 14 26 3l21 11v24L26 49 5 38z" fill="#ffad39"/>
+        <path d="M26 25 47 14v24L26 49z" fill="#e78232"/>
+        <path d="m5 14 21 11 21-11L26 3z" fill="#ffcf74"/>
+        <path d="m18 7 21 11v10l-6 3V21L12 10z" fill="#fff7da" stroke-width="2.2"/>
+        <path d="M12 29v8m-3-5 3-3 3 3m4 0v8m-3-5 3-3 3 3" fill="none" stroke-width="2.1"/>
+      </svg>
+      <h1>Mô phỏng Gantry</h1>
+    </div>
+    <div class="tools">
+      <span id="state" class="state" role="status">Khởi tạo</span>
+      <button id="reset" aria-label="Đặt lại mô phỏng" title="Đặt lại mô phỏng">
+        <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Đặt lại</span>
+      </button>
+    </div>
+  </header>
+  <p id="fault" role="alert" hidden></p>
+  <div class="scene">
+    <svg id="art" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Nhìn từ trên xuống sàn xe. Ray trước ở trên, ray sau ở dưới. Thanh nối mang kiện hàng màu vàng.">
+      <defs>
+        <pattern id="floor" width="84" height="80" patternUnits="userSpaceOnUse">
+          <rect width="84" height="80" fill="#b4cbcc"/>
+          <path d="M13 7h7m25 40h4m-40 9h12m43-36h8" stroke="#94b3b8" stroke-width="3" stroke-linecap="round"/>
+        </pattern>
+        <pattern id="slat" width="54" height="360" patternUnits="userSpaceOnUse" x="6">
+          <rect width="54" height="360" fill="#678b9c"/>
+          <path d="M2 0v360" stroke="#3c6275" stroke-width="4"/>
+          <path d="M6 0v360" stroke="#90b0b9" stroke-width="4"/>
+          <path d="M20 0v360" stroke="#7094a4" stroke-width="17"/>
+        </pattern>
+        <pattern id="stripe" width="34" height="26" patternUnits="userSpaceOnUse">
+          <rect width="34" height="26" fill="#ffc649"/>
+          <path d="M0 26 15 0h16L16 26Z" fill="#253744"/>
+        </pattern>
+        <pattern id="ticks" width="26" height="22" patternUnits="userSpaceOnUse" x="1">
+          <path d="M1 0v11m13-11v6" stroke="#284353" stroke-width="2.5"/>
+        </pattern>
+        <g id="crate" stroke="#59493c" stroke-width="3.5" stroke-linejoin="round">
+          <rect x="4" y="8" width="98" height="80" rx="4" fill="#79969b" stroke="none"/>
+          <rect width="98" height="80" y="5" rx="4" fill="#ad7047"/>
+          <rect width="98" height="76" rx="4" fill="#eeb976"/>
+          <path d="M5 6h88v62H5z" fill="#cc8b52" stroke-width="2"/>
+          <path d="M7 28h85M7 48h85" stroke-width="2"/>
+          <path d="M9 0h13v76H9zM76 0h13v76H76zM22 55 65 7h11v12L32 69H22z" fill="#ffda91" stroke-width="2.5"/>
+          <path d="M16 9h.1m66 0h.1M16 66h.1m66 0h.1" stroke-linecap="round" stroke-width="4"/>
+        </g>
+        <g id="axle">
+          <rect x="172" y="0" width="45" height="78" rx="9" fill="#243e4d"/>
+          <path d="M173 12h29m-29 13h29m-29 13h29m-29 13h29m-29 13h29" stroke="#405966" stroke-width="5"/>
+          <rect x="183" y="-3" width="16" height="84" rx="5" fill="#f57943"/>
+          <path d="M189 4v67" stroke="#ffb06a" stroke-width="3"/>
+        </g>
+        <g id="rim">
+          <path d="M205 48v379" stroke="#ffbb79" stroke-width="5"/>
+          <rect x="194" y="194" width="25" height="92" rx="6" fill="#abc3ca"/>
+          <path d="M202 203v74" stroke="#e6f4e9" stroke-width="5"/>
+          <rect x="197" y="20" width="34" height="13" rx="4" fill="#ffe7a5" stroke-width="3"/>
+          <rect x="201" y="434" width="125" height="31" rx="7" fill="#324c5c"/>
+          <rect x="208" y="440" width="55" height="18" rx="4" fill="#ff5440" stroke-width="3"/>
+          <rect x="265" y="440" width="28" height="18" rx="4" fill="#ffb934" stroke-width="3"/>
+          <rect x="295" y="440" width="24" height="18" rx="4" fill="#fff2c8" stroke-width="3"/>
+          <path d="M215 446h40" stroke="#ffbc89" stroke-width="3"/>
+        </g>
+        <g id="stop">
+          <rect x="239" y="-34" width="40" height="68" rx="6" fill="#3b5667"/>
+          <rect x="244" y="-28" width="29" height="56" rx="3" fill="url(#stripe)" stroke-width="2"/>
+          <path d="M280-19h9v38h-9z" fill="#354954"/>
+        </g>
+        <g id="rail">
+          <rect x="246" y="-19" width="708" height="52" rx="6" fill="#345361" stroke="none"/>
+          <rect x="249" y="-22" width="702" height="43" rx="5" fill="#97b5be"/>
+          <path d="M267-16H933" stroke="#effbf5" stroke-width="6"/>
+          <path d="M267 13H933" stroke="#5f7d8b" stroke-width="7"/>
+          <path d="M265 0H935" stroke-width="13"/>
+          <path d="M265-2H935" stroke="#466574" stroke-width="3"/>
+          <use href="#stop"/><use href="#stop" transform="translate(1200 0) scale(-1 1)"/>
+          <rect x="314" y="-49" width="572" height="18" rx="4" fill="#cededf" stroke-width="2.5"/>
+          <rect x="317" y="-48" width="566" height="15" fill="url(#ticks)" stroke="none"/>
+          <path d="M590-58h20l-10 12z" fill="#fff8d7" stroke-width="2.5"/>
+        </g>
+        <g id="carriage">
+          <rect x="-45" y="-27" width="90" height="60" rx="10" fill="#263f4e"/>
+          <rect x="-45" y="-31" width="90" height="57" rx="9" fill="#fc833e"/>
+          <path d="M-37-24h74" stroke="#ffc875" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-36 18h72" stroke="#c85d32" stroke-width="5"/>
+          <path d="M-32-10v19m64-19v19" stroke="#723e33" stroke-width="6" stroke-linecap="round"/>
+          <circle r="17" fill="#dce7e3"/>
+          <path d="M-9 0l5-8h8l5 8-5 8h-8z" fill="#6a8999" stroke-width="3"/>
+        </g>
+      </defs>
+      <rect x="-50" y="-100" width="1300" height="680" fill="url(#floor)"/>
+      <path d="M0 53H1200M0 405H1200M65-40v580M1135-40v580" stroke="#92aeb2" stroke-width="3"/>
+      <path d="M148-30v540m904-540v540" stroke="#fff7cf" stroke-width="14"/>
+      <g stroke="#1a313d" stroke-width="4" stroke-linejoin="round">
+        <use href="#crate" transform="translate(-12 -13) rotate(10)"/>
+        <use href="#crate" transform="translate(27 385) rotate(7)"/>
+        <use href="#crate" transform="translate(1092 147) rotate(-6)"/>
+        <use href="#crate" transform="translate(1081 246) rotate(3)"/>
+        <use href="#crate" transform="translate(1151 435) rotate(-12)"/>
+        <rect x="192" y="25" width="830" height="470" rx="21" fill="#78979e" stroke="none"/>
+        <use href="#axle" y="82"/><use href="#axle" y="323"/>
+        <use href="#axle" transform="translate(1200 82) scale(-1 1)"/><use href="#axle" transform="translate(1200 323) scale(-1 1)"/>
+        <rect x="192" y="12" width="816" height="450" rx="16" fill="#f36d41" stroke-width="5"/>
+        <path d="M247 22H953" stroke="#ffb470" stroke-width="5"/>
+        <rect x="216" y="35" width="768" height="394" rx="6" fill="#365464" stroke-width="5"/>
+        <rect x="224" y="46" width="752" height="376" rx="4" fill="url(#slat)"/>
+        <use href="#rim"/><use href="#rim" transform="translate(1200 0) scale(-1 1)"/>
+        <rect x="365" y="431" width="470" height="36" rx="6" fill="#425866"/>
+        <rect x="400" y="438" width="400" height="21" rx="3" fill="url(#stripe)" stroke-width="3"/>
+        <path d="M600 62v342" stroke-dasharray="10 8" stroke="#d2e5de" stroke-width="3"/>
+        <use href="#rail" y="112"/><use href="#rail" transform="translate(0 356) scale(1 -1)"/>
+        <g id="beam" stroke-linecap="round">
+          <line id="beamEdge" x1="600" x2="600" y1="112" y2="356" stroke-width="52"/>
+          <line class="core" x1="600" x2="600" y1="112" y2="356" stroke="#ffbd57" stroke-width="43"/>
+          <line id="beamInset" x1="600" x2="600" y1="112" y2="356" stroke="#c07b3b" stroke-width="20"/>
+        </g>
+        <g id="frontCar" class="car" transform="translate(600 112)"><use href="#carriage"/></g>
+        <g id="rearCar" class="car" transform="translate(600 356)"><use href="#carriage"/></g>
+        <g id="parcel" transform="translate(600 234)">
+          <rect x="-86" y="-62" width="184" height="148" rx="9" fill="#293f4a" opacity=".44" stroke="none"/>
+          <rect x="-92" y="-73" width="184" height="147" rx="5" fill="#b97748"/>
+          <path d="M-85-68H85v134H-85z" fill="#f5c078" stroke-width="3"/>
+          <path d="M-92-50H92M-92 46H92M-92 0H92" stroke-width="3"/>
+          <rect x="-76" y="-61" width="152" height="127" rx="6" fill="#bf7235"/>
+          <rect x="-76" y="-68" width="152" height="125" rx="6" fill="#ffbd58"/>
+          <path d="M-70-60H69" stroke="#ffdf92" stroke-width="7"/>
+          <path d="M-71 49H71" stroke="#ed9b40" stroke-width="9"/>
+          <path d="M-74-6H74" stroke="#935026" stroke-width="3"/>
+          <path d="M-14-66h28V55H-14z" fill="#fff1bd" stroke="#a36932" stroke-width="2"/>
+          <path d="M-14-6h28" stroke="#b68b54" stroke-width="2"/>
+          <g transform="translate(23 -46) rotate(5)">
+            <rect width="41" height="55" rx="3" fill="#fffdf0" stroke-width="2.5"/>
+            <path d="M6 8h19M6 14h29M6 21h12M6 30h28M7 36v12m6-12v12m8-12v12m4-12v12m9-12v12" stroke-width="2.5"/>
+            <path d="M17 36v12m13-12v12" stroke-width="1.5"/>
+          </g>
+          <path d="M-59 32V7m-7 7 7-7 7 7m14 18V7m-7 7 7-7 7 7m-34 25h34" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g fill="#1a313d" font-size="22" font-weight="700" text-anchor="middle">
+        <text x="76" y="119">Trước</text><text x="76" y="363">Sau</text>
+        <path d="M118 112h47m-9-8 9 8-9 8m-38 236h47m-9-8 9 8-9 8" fill="none" stroke="#1a313d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+  <section class="desk" aria-label="Tay điều khiển" aria-describedby="help"></section>
+  <footer class="info">
+    <p id="help">Giữ nút hoặc phím để di chuyển, thả để dừng. Có thể giữ nhiều nút cùng lúc.</p>
+    <div class="readout">
+      <span id="mask">mask=0</span>
+      <button id="link">
+        <svg viewBox="0 0 24 24"><path d="M2 8Q12-1 22 8M5 12q7-6 14 0M8.5 16q3.5-3 7 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
+        <span>Ngắt tín hiệu</span>
+      </button>
+    </div>
+  </footer>
+  <div id="monitor" hidden>
+    <strong>2 × ESP32-S3 · UART ảo</strong>
+    <span id="traffic">Đang nạp firmware…</span>
+    <span id="pads">GPIO RX <b>4</b><b>5</b><b>6</b><b>7</b></span>
+  </div>
+</main>
+<!-- Generated by python build.py demo. Embedded for offline use on file:// -->
+<script id="firmware" type="application/wasm" data-digest="da317831bab0f54c28bc4ecc01a932deefa68d927750e52dab7176cbf9985256">AGFzbQEAAAABEANgA39/fwBgAn9/AGAAAX8DBwYAAQICAgIFAwEAEQYJAX8BQYCAwAALBzQGBm1lbW9yeQIABnNhbXBsZQAABnR4TWFzawACBnN0YXR1cwADBWZyb250AAQEcmVhcgAFCp0KBvcIAQh/I4CAgIAAQSBrIgMkgICAgABBAC0AgIDAgAAgAUE/cSIEc0H/AXEhBUEALQCCgMCAACEGQQAtAIGAwIAAIQdBhIDAgAAhAUEALQCcgMCAAEH/AXEhCEEAIQkDQAJAAkACQCAIDQBBASAJdCIKIAVxRQ0BCyABIAA2AgAMAQsgACABKAIAa0EUSQ0AQQAgBiAKciIGOgCCgMCAAEEAIAcgCkF/c3FB/wFxIAogBHFyIgc6AIGAwIAACyABQQRqIQEgCUEBaiIJQQZHDQALQQAgBDoAgIDAgABBAEEAOgCcgMCAAAJAAkACQAJAIAZB/wFxQT9HDQACQCAHQf8BcUEALQCggMCAAEcNACAAQQAoAqSAwIAAa0EySQ0BC0EAQQAoAqiAwIAAIghBAWo2AqiAwIAAIAMgBzoADiADQccCOwAMQQMhAQNAIANBDGogAWpBADoAACABQQFqIgFBDEcNAAsgA0EPaiEBQQAhCQNAIAFBASAJdjoAACABQQFqIQEgCUEIaiIJQSBHDQALIANBE2ohAUEAIQkDQCABIAggCXY6AAAgAUEBaiEBIAlBCGoiCUEgRw0ACyADQQxqIQhBACEBQQshCgNAIAgtAAAgAXMhAUEIIQkDQCABwEEHdkEHcSABQQF0cyEBIAlBf2oiCQ0ACyAIQQFqIQggCkF/aiIKDQALQQAhBUEAIAA2AqSAwIAAQQAgBzoAoIDAgAAgAyABOgAXQQAtAK2AwIAAIQECQCACDQAgASEFDAILAkAgAUH/AXFFDQAgASEFIABBACgCuIDAgABrQfoBSQ0AQQBCADcCvIDAgABBAEEAOwCtgMCAAEEAIQULIAMtAAxBxwBHDQEgAy0ADUH/AXFBAUcNASADLQAOIgdBP0sNASADQQxqIQhBACEBQQshCiADLQAXIQYDQCAILQAAIAFzIQFBCCEJA0AgAcBBB3ZBB3EgAUEBdHMhASAJQX9qIgkNAAsgCEEBaiEIIApBf2oiCg0ACyAGQf8BcSABQf8BcUcNASADQQ9qIQFBACEJQQAhCgNAIAEtAAAgCXQgCnIhCiABQQFqIQEgCUEIaiIJQSBHDQALIANBE2ohAUEAIQlBACEIA0AgAS0AACAJdCAIciEIIAFBAWohASAJQQhqIglBIEcNAAsCQAJAQQAtAKyAwIAARQ0AIApBACgCsIDAgABHDQAgCEEAKAK0gMCAACIBRg0DIAggAWtBf0oNAQwDC0EAQQA6AK6AwIAAC0EAIAA2AriAwIAAQQAgCDYCtIDAgABBACAKNgKwgMCAAEEAQYECOwGsgMCAAAJAAkACQAJAIAcNAEEAQQE6AK6AwIAADAELQQAtAK6AwIAARQ0BCyADQRhqIAcQgYCAgAAMAQsgA0IANwMYC0EAIAMpAxg3AryAwIAADAILQQAtAK2AwIAAIQULIAVB/wFxRQ0BCyAAQQAoAriAwIAAa0H6AUkNAEEAQgA3AryAwIAAQQBBADsArYDAgAALIANBIGokgICAgAALYgECf0EAIQJBACEDAkAgAUE/Sw0AQQFBAiABQRRxIgIbQQAgAkEARyABQShxQQBHcxshA0EBQQIgAUERcSICG0EAIAJBAEcgAUEicUEAR3MbIQILIAAgAzYCBCAAIAI2AgALCwBBAC0AoIDAgAALGwBBAkEALQCtgMCAAEEALQCugMCAABtB/wFxCwsAQQAoAryAwIAACwsAQQAoAsCAwIAACws1AQBBgIDAAAssAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAD/AAAAAAAAAAAAAAA=</script>
+<script src="runtime.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
